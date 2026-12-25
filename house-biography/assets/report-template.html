@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="claude:search" content="A house biography: an interactive history of one house. Pick any year to see who owned it, who lived there and what the building looked like, then read the story and check the records behind each claim.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*FONTS*/
+/* Colours follow fire insurance maps: rose is brick, yellow is frame, blue is stone. */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#1b181b);--ink:light-dark(#1d1a20,#f3ecec);--soft:light-dark(#625b64,#b9adb4);
+--line:light-dark(#d9d2d6,#433b42);--panel:light-dark(#f7f2f3,#262126);
+--rose:light-dark(#f0b4ac,#5f3436);--rose2:light-dark(#e08f86,#a8605c);
+--yellow:light-dark(#f6d55c,#d9b03c);--blue:light-dark(#9cc3dc,#40627a);--grey:light-dark(#c9c5c9,#5a545a);
+--link:light-dark(#1c5478,#a5d0ea);--alert:light-dark(#a3221c,#ff9d90);
+--display:'Besley',Rockwell,Georgia,serif;--text:'Libre Franklin','Franklin Gothic Book',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--text);overflow-x:clip}
+h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;font-weight:600}
+h1{font-size:clamp(30px,4.2vw,50px)}h2{font-size:clamp(25px,3vw,36px)}h3{font-size:20px}
+p{margin:0 0 1em;max-width:68ch}a{color:var(--link)}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--link);outline-offset:2px}
+.wrap{padding-inline:max(4vw,16px);max-width:1360px;margin-inline:auto}
+.soft{color:var(--soft)}.small{font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:stretch;gap:12px}
+#tabs{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}
+#tabs a{flex:none;padding:14px 13px 11px;min-height:48px;text-decoration:none;color:var(--ink);border-bottom:4px solid transparent}
+#tabs a:first-child{padding-left:0}
+#tabs a[aria-current]{border-color:var(--rose2);font-weight:650}
+#find{flex:none;background:none;border:0;border-left:1px solid var(--line);padding:0 4px 0 16px;min-height:48px;font-weight:600}
+main>section{padding-block:clamp(26px,3.6vw,52px) 72px}main>section[hidden]{display:none}
+.head{margin-bottom:28px}.head p{margin-top:10px;color:var(--soft)}
+/* the year view */
+#house{padding:0 0 60px}
+.field{background:var(--rose)}
+.field .wrap{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);padding-block:clamp(22px,3vw,42px)}
+.field .tag{margin:10px 0 0;font-size:17px;max-width:46ch}
+.year{font:600 clamp(84px,14vw,184px)/.9 var(--display);letter-spacing:-.03em;margin:22px 0 14px;font-variant-numeric:lining-nums}
+.now{font-size:18px;line-height:1.5;margin:0;max-width:48ch}
+#plan{display:flex;flex-direction:column}#plan[hidden]{display:none}
+#plan svg{width:100%;flex:1;min-height:270px;max-height:410px;display:block}
+#plan figcaption{font-size:14px;margin-top:8px}figure{margin:0}
+#dial{border-block:1px solid var(--line);background:var(--bg);position:sticky;bottom:0;z-index:4}
+#dial .wrap{display:flex;gap:10px;align-items:center;padding-block:14px}
+#dial button{flex:none;width:44px;height:44px;border:2px solid var(--ink);background:var(--bg);border-radius:50%;font-weight:700}
+input[type=range]{flex:1;height:44px;margin:0;appearance:none;background:none;cursor:grab}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:4px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{appearance:none;width:22px;height:32px;margin-top:-14px;background:var(--yellow);border:2px solid var(--ink);border-radius:3px}
+input[type=range]::-moz-range-thumb{width:18px;height:28px;background:var(--yellow);border:2px solid var(--ink);border-radius:3px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:30px clamp(24px,4vw,56px);padding-block:30px}
+.cols h2{font-size:21px;margin-bottom:10px}
+.who{list-style:none;margin:0;padding:0}.who li{border-top:1px solid var(--line);padding:9px 0}
+.who button,.name{background:none;border:0;padding:0;text-align:left;font-weight:650;text-decoration:underline;text-decoration-color:var(--rose2);text-decoration-thickness:2px;text-underline-offset:3px}
+/* lanes */
+.lanes{position:relative;border-top:2px solid var(--ink);--l:190px}
+.lane{display:grid;grid-template-columns:var(--l) minmax(0,1fr);border-bottom:1px solid var(--line)}
+.lane>b,.lane>.lb{font-size:14px;font-weight:600;padding:9px 12px 9px 0;line-height:1.35}
+.lane>b,.lane>.lb{position:relative;z-index:1;background:var(--bg)}
+.track{position:relative;min-height:38px;cursor:pointer;overflow:clip}
+.bar{position:absolute;top:7px;bottom:7px;min-width:7px;background:var(--blue);border:0;border-radius:2px;padding:0 6px;font-size:13px;line-height:24px;white-space:nowrap;overflow:hidden;text-align:left}
+.bar.own{background:var(--rose);border-right:2px solid var(--bg)}.bar.b{background:var(--yellow);color:#1d1a20;border-right:2px solid var(--bg)}
+.bar.gap{background:repeating-linear-gradient(135deg,transparent 0 5px,var(--grey) 5px 7px) var(--bg);border:1px dashed var(--soft)}
+.bar.weak{outline:1px dashed var(--ink);outline-offset:-2px}
+.dot{position:absolute;top:8px;width:22px;height:22px;margin-left:-11px;border:0;background:none;padding:0}
+.dot::before{content:"";display:block;width:10px;height:10px;margin:6px;border-radius:50%;background:var(--ink)}
+#cursor{position:absolute;top:0;bottom:0;width:2px;background:var(--ink);pointer-events:none}
+.scale{position:relative;height:28px;margin-left:var(--l);font-size:13px;color:var(--soft)}.scale span{position:absolute;transform:translateX(-50%);top:4px}
+/* shared pieces */
+.cite{font:600 12px/1 var(--text);vertical-align:.35em;background:none;border:0;padding:3px 2px;color:var(--link);text-decoration:underline;text-underline-offset:2px}
+.lv{display:inline-block;font-size:13px;font-weight:600;border:1px solid currentColor;border-radius:3px;padding:0 6px;line-height:20px;white-space:nowrap}
+.lv.documented{background:var(--ink);color:var(--bg);border-color:var(--ink)}.lv.possible{border-style:dashed}.lv.unverified,.lv.gap{color:var(--alert);border-style:dashed}
+.chapter{display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr);gap:8px clamp(20px,4vw,60px);padding-block:32px;border-top:1px solid var(--line)}
+.chapter .when{font:600 26px/1.1 var(--display)}.chapter h2{margin-bottom:16px}
+.chapter .body{font-size:18px;line-height:1.68}
+blockquote{margin:0 0 1em;padding:14px 18px;background:var(--panel);max-width:64ch}blockquote p{margin:0}
+.go{background:var(--yellow);color:#1d1a20;border:2px solid light-dark(var(--ink),var(--yellow));border-radius:4px;padding:8px 14px;min-height:44px;font-weight:650}
+.side{display:grid;gap:14px;align-content:start;justify-items:start}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.chips button{border:1px solid var(--ink);background:none;border-radius:22px;padding:8px 15px;min-height:44px}.chips button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ev{display:grid;grid-template-columns:minmax(110px,190px) minmax(0,1fr);gap:4px 24px;padding:16px 0;border-top:1px solid var(--line)}
+.ev time{font:600 18px/1.3 var(--display)}.ev p{margin:4px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,290px),1fr));gap:18px}
+.card{background:var(--panel);border:0;padding:20px;text-align:left;display:flex;flex-direction:column;gap:6px;border-radius:4px}
+button.card:hover{background:var(--rose)}.card h3{margin:0}.card svg{width:100%;height:230px;margin-bottom:8px}
+.link{display:grid;grid-template-columns:minmax(120px,190px) 34px minmax(0,1fr);gap:0 16px}
+.link .when{font:600 18px/1.3 var(--display);padding-top:22px}
+.rail{position:relative}.rail::before{content:"";position:absolute;left:14px;top:0;height:26px;width:6px;background:var(--rose2)}
+.rail::after{content:"";position:absolute;left:14px;top:38px;bottom:0;width:6px;background:var(--rose2)}
+.rail i{position:absolute;left:6px;top:22px;width:22px;height:22px;border-radius:50%;border:5px solid var(--rose2);background:var(--bg);z-index:1}
+.link.inferred .rail::before,.link.gap .rail::before,.link.gap .rail::after{background:repeating-linear-gradient(var(--rose2) 0 5px,transparent 5px 10px)}
+.link:first-child .rail::before,.link:last-child .rail::after{display:none}
+.link .txt{padding:20px 0 22px}.link .txt p{margin:6px 0}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--line)}th{border-bottom:2px solid var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:18px 32px;margin-bottom:34px}
+.stats b{display:block;font:600 42px/1.1 var(--display)}
+.src{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+.ev[hidden],.src[hidden]{display:none}
+.src>b{color:var(--soft)}.versions{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px;margin:14px 0}.versions div{background:var(--panel);padding:14px 16px}
+.item{padding:24px 0;border-top:1px solid var(--line)}.sub{margin:44px 0 14px}.item h3{margin-bottom:10px}.item .scroll{margin-bottom:14px}
+dialog{color:var(--ink);background:var(--bg);border:0;padding:0}
+dialog::backdrop{background:#0008}
+#drawer{margin:0 0 0 auto;height:100dvh;max-height:none;width:min(560px,100vw);max-width:none;border-left:2px solid var(--ink)}
+#drawer .in{padding:20px 24px 48px}.x{float:right;border:2px solid var(--ink);background:var(--bg);border-radius:4px;min-height:44px;padding:0 14px;font-weight:600;margin-left:12px}
+#drawer h2{font-size:26px;margin-bottom:14px}#drawer h3{font-size:17px;margin:24px 0 6px}
+dl{display:grid;grid-template-columns:110px minmax(0,1fr);gap:7px 14px;margin:16px 0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.scan{overflow:auto;max-height:70vh;background:var(--panel);margin:16px 0;cursor:zoom-in}.scan img{display:block;width:100%;height:auto}.scan.big{cursor:zoom-out}.scan.big img{width:220%}
+.quote{white-space:pre-wrap;background:var(--panel);padding:14px 16px}
+#search{width:min(660px,94vw);margin-top:9vh;border:2px solid var(--ink);border-radius:6px}
+#search .in{padding:18px}#q{width:100%;height:50px;font-size:18px;padding:0 14px;border:2px solid var(--ink);background:var(--bg);border-radius:4px}
+#hits{max-height:55vh;overflow:auto;margin-top:10px}#hits button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 6px}#hits button:hover{background:var(--panel)}
+.notice{background:var(--yellow);color:#1d1a20;padding:9px 0;font-size:14px}.notice p{margin:0;max-width:none}
+footer{border-top:2px solid var(--ink);padding-block:22px 40px;font-size:14px;color:var(--soft)}
+@media(max-width:760px){.field .wrap{grid-template-columns:minmax(0,1fr)}.lanes{--l:0px}.lane{grid-template-columns:minmax(0,1fr)}.lane>b,.lane>.lb{padding:7px 0 0}
+.chapter,.ev{grid-template-columns:minmax(0,1fr)}.link{grid-template-columns:28px minmax(0,1fr)}.link .rail{grid-row:1/3}.link .when{grid-column:2}.link .txt{grid-column:2;padding-top:4px}.rail::before,.rail::after{left:8px}.rail i{left:0}
+#plan svg{min-height:220px;max-height:320px}.year{margin:14px 0 8px}
+.stack thead{display:none}.stack tr{display:block;padding:10px 0;border-bottom:1px solid var(--line)}.stack td{display:grid;grid-template-columns:108px minmax(0,1fr);border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--soft)}.stack td.no{display:none}}
+@media print{nav,#dial,.x,.go,.chips,footer button{display:none}main>section[hidden]{display:block}body{font-size:11pt}.field,.card{print-color-adjust:exact}.chapter,.ev,.link,.src{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div id="notice"></div>
+<nav aria-label="Sections"><div class="wrap"><div id="tabs"></div><button id="find" type="button">Search</button></div></nav>
+<main id="main"></main>
+<footer><div class="wrap" id="foot"></div></footer>
+<dialog id="drawer" aria-label="Record details"><div class="in" id="din"></div></dialog>
+<dialog id="search" aria-label="Search this history"><div class="in"><button class="x" type="button" data-close>Close</button><h3 style="margin-bottom:20px">Search this history</h3>
+<input id="q" type="search" placeholder="A name, a year, a record" aria-label="Search"><div id="hits" aria-live="polite"></div></div></dialog>
+<noscript><p class="wrap">This page needs JavaScript. The same history is in the research folder as plain text files.</p></noscript>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),H=D.house,$=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P=Object.fromEntries(D.people.map(p=>[p.id,p])),S=Object.fromEntries(D.sources.map(s=>[s.id,s]));
+const MO='January February March April May June July August September October November December'.split(' ');
+
+// ---- dates: "1851-06-05", "1851", "~1851" about, "<1829" by, ">1916" after
+const dt=d=>{const m=/^([~<>]?)(\d{4})(?:-(\d\d)(?:-(\d\d))?)?$/.exec(d||'');return m&&{q:m[1],y:+m[2],m:+(m[3]||0),d:+(m[4]||0)}};
+const yr=d=>dt(d)?.y,num=d=>{const p=dt(d);return p.y+((p.m||1)-1)/12+((p.d||1)-1)/372};
+const show=d=>{const p=dt(d);if(!p)return'date unknown';return({'~':'about ','<':'by ','>':'after '}[p.q]||'')+(p.d?`${MO[p.m-1]} ${p.d}, ${p.y}`:p.m?`${MO[p.m-1]} ${p.y}`:p.y)};
+const range=(a,b,end)=>b?.[0]==='<'?`${show(a)} until ${show(b.slice(1))} at the latest`:a?.[0]==='>'?`some time ${show(a)} until ${b?show(b):end}`:`${show(a)} to ${b?show(b):end}`;
+const cap=s=>s?s[0].toUpperCase()+s.slice(1):'';
+const years=(a,b,end='')=>!b?`${cap(show(a).replace(/^.*, /,''))}${end?' to '+end:''}`:yr(a)===yr(b)?String(yr(a)):`${yr(a)} to ${yr(b)}`;
+
+// ---- text
+const cites=l=>(l||[]).map(s=>`<button class="cite" type="button" data-s="${esc(s)}" title="${esc(S[s]?.title||S[s]?.citation)}">${esc(s)}</button>`).join('');
+const inline=t=>esc(t).replace(/\[\[([\w-]+)(?:\|([^\]]+))?\]\]/g,(m,id,l)=>P[id]?`<button class="name" type="button" data-p="${id}">${l||esc(P[id].name)}</button>`:(l||id))
+ .replace(/\[(S\d+(?:\s*,\s*S\d+)*)\]/g,(m,l)=>cites(l.split(/\s*,\s*/))).replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*(.+?)\*/g,'<em>$1</em>');
+const rich=t=>String(t||'').split(/\n\s*\n/).filter(x=>x.trim()).map(x=>x.startsWith('> ')?`<blockquote><p>${inline(x.replace(/^> ?/gm,''))}</p></blockquote>`:`<p>${inline(x)}</p>`).join('');
+// Sources not already cited in the text beside them.
+const left=(l,t)=>cites((l||[]).filter(s=>!new RegExp(`\\b${s}\\b`).test(t||'')));
+const lv=c=>c?`<span class="lv ${esc(c)}">${esc(cap(c))}</span>`:'';
+const names=l=>l.length<2?l.join(''):l.slice(0,-1).join(', ')+' and '+l.at(-1);
+
+// ---- years
+const END=yr(H.as_of)||new Date().getFullYear();
+const all=[...D.ownership,...D.building].map(o=>yr(o.from)).concat(D.events.map(e=>yr(e.date))).filter(Boolean);
+const BUILT=yr(H.built)||Math.min(...all,END),START=Math.min(BUILT,...D.ownership.map(o=>yr(o.from)).filter(Boolean),...D.building.map(b=>yr(b.from)).filter(Boolean));
+const pc=x=>Math.max(0,Math.min(100,(x-START)/(END+1-START)*100));
+const covers=(o,y)=>yr(o.from)<=y&&(o.to?yr(o.to)>=y:o.open?y<=END:yr(o.from)===y);
+const owners=y=>D.ownership.filter(o=>yr(o.from)<=y&&(o.to?yr(o.to)>=y:true));
+const home=y=>D.people.flatMap(p=>(p.stays||[]).filter(s=>covers(s,y)).slice(0,1).map(s=>({p,s})));
+const phase=y=>D.building.filter(b=>yr(b.from)<=y&&(!b.to||yr(b.to)>=y)).at(-1);
+const age=(p,y)=>{if(!p.born)return'';const a=y-yr(p.born);return a<1?'infant':`about ${a}`};
+
+// ---- plan, drawn the way a fire insurance map draws a building
+const COL={brick:'--rose2',frame:'--yellow',stone:'--blue',concrete:'--blue',metal:'--grey',adobe:'--rose2',unknown:'--grey'};
+const plan=(b,small)=>{const pl=b?.plan;if(!pl)return'';const w=pl.lot?.w||100,h=pl.lot?.h||100,k=Math.max(w,h)/100,near=pl.neighbours||[],mid=w/2;
+ const x0=Math.min(0,mid-32*k,...near.map(s=>s.x))-3*k,x1=Math.max(w,mid+32*k,...near.map(s=>s.x+s.w))+3*k,st=15*k;
+ const box=(s,n)=>`<g><rect x="${+s.x}" y="${+s.y}" width="${+s.w}" height="${+s.h}" fill="${n?'none':`var(${COL[s.material]||'--grey'})`}" stroke="${n?'var(--soft)':'var(--ink)'}" stroke-width="${(n?.35:.8)*k}" ${s.open?`stroke-dasharray="${2*k} ${1.4*k}"`:''}/>${s.label?`<text x="${s.x+s.w/2}" y="${s.y+s.h/2+1.5*k}" font-size="${Math.min((n?3.4:4.6)*k,s.h*.7,s.w/(s.label.length*.6))}" text-anchor="middle" fill="${s.material==='frame'&&!n?'#1d1a20':'var(--ink)'}" ${n?'opacity=".75"':'font-weight="600"'}>${esc(s.label)}</text>`:''}</g>`;
+ return`<svg viewBox="${x0} ${-3*k} ${x1-x0} ${h+st+4*k}" role="img" aria-label="${esc(`Plan: ${b.title}`)}" font-family="var(--text)"><rect x="0" y="0" width="${w}" height="${h}" fill="var(--bg)" stroke="var(--ink)" stroke-width="${.4*k}"/>${near.map(s=>box(s,1)).join('')}${pl.shapes.map(s=>box(s)).join('')}<rect x="${x0}" y="${h+3*k}" width="${x1-x0}" height="${st-3*k}" fill="var(--bg)"/><path d="M${x0} ${h+3*k}H${x1}M${x0} ${h+st}H${x1}" stroke="var(--ink)" stroke-width="${.5*k}"/><text x="${(x0+x1)/2}" y="${h+st-3.4*k}" font-size="${6*k}" text-anchor="middle" fill="var(--ink)" style="font-family:var(--display)" letter-spacing="${.5*k}">${esc(pl.street||'Street')}</text></svg>`};
+
+// ---- views
+const V=[];const add=(id,label,ok,body)=>{if(ok)V.push({id,label,body})};
+const head=(t,p)=>`<div class="head"><h2>${t}</h2>${p?`<p>${p}</p>`:''}</div>`;
+const bar=(o,cls,label,attr)=>{const a=pc(yr(o.from)),b=pc((o.to?yr(o.to):o.open?END:yr(o.from))+(cls==='b'||cls.startsWith('own')?0:1));return`<button type="button" class="bar ${cls}" style="left:${a}%;width:${Math.max(.6,b-a)}%" title="${esc(label)}: ${esc(show(o.from))}${o.to?' to '+esc(show(o.to)):''}" ${attr}>${b-a>4?esc(label):''}</button>`};
+const lanes=()=>{const res=D.people.filter(p=>p.stays?.length).sort((a,b)=>num(a.stays[0].from)-num(b.stays[0].from));
+ const step=[10,20,25,50,100].find(s=>(END-START)/s<=8)||100,t=[];for(let y=Math.ceil(START/step)*step;y<=END;y+=step)t.push(y);
+ return`<div class="lanes" id="lanes">${D.ownership.length?`<div class="lane"><b>Owner</b><div class="track">${D.ownership.map((o,i)=>bar({...o,to:o.to||String(END+1)},'own'+(o.link==='gap'?' gap':''),o.link==='gap'?'Not traced':(o.short||names(o.owners)),`data-o="${i}"`)).join('')}</div></div>`:''}
+ ${res.map(p=>`<div class="lane"><div class="lb"><button class="name" type="button" data-p="${p.id}">${esc(p.name)}</button></div><div class="track">${p.stays.map(s=>bar(s,s.confidence==='documented'?'':'weak',s.role||'',`data-p="${p.id}"`)).join('')}</div></div>`).join('')}
+ ${D.building.length?`<div class="lane"><b>Building</b><div class="track">${D.building.map(b=>bar({...b,to:b.to||String(END+1)},'b',b.title,`data-y="${yr(b.from)}"`)).join('')}</div></div>`:''}
+ ${D.events.length?`<div class="lane"><b>Events</b><div class="track">${D.events.filter(e=>yr(e.date)>=START).map(e=>`<button type="button" class="dot" style="left:${pc(num(e.date))}%" title="${esc(show(e.date)+': '+e.title)}" aria-label="${esc(show(e.date)+': '+e.title)}" data-y="${yr(e.date)}"></button>`).join('')}</div></div>`:''}
+ <div id="curwrap" style="position:absolute;top:0;bottom:0;left:var(--l);right:0;pointer-events:none"><div id="cursor"></div></div></div><div class="scale" style="--l:var(--sl)">${t.map(y=>`<span style="left:${pc(y)}%">${y}</span>`).join('')}</div>`};
+
+add('house','House',1,`<div class="field"><div class="wrap"><div><h1>${esc(H.name||H.address)}</h1><p class="tag">${esc(H.tagline||H.place)}</p><div class="year" id="yr"></div><p class="now" id="now" aria-live="polite"></p></div><figure id="plan"></figure></div></div>
+<div id="dial"><div class="wrap"><button type="button" id="prev" aria-label="Previous change">&#8592;</button><span class="small">${START}</span><input type="range" id="range" min="${START}" max="${END}" step="1" aria-label="Year"><span class="small">${END}</span><button type="button" id="next" aria-label="Next change">&#8594;</button></div></div>
+<div class="wrap"><div class="cols"><div><h2 id="wh"></h2><ul class="who" id="who"></ul></div><div><h2>Who owned it</h2><div id="ow"></div></div><div><h2>What happened</h2><div id="hap"></div></div></div>
+${D.ownership.length+D.events.length+D.building.length?`<h2 style="margin:16px 0 16px">Everyone we can place here</h2>${lanes()}<p class="small soft" style="margin-top:14px">Select any point to move to that year. Hatching marks years with no traced owner. A dashed outline marks a stay that is likely but not documented. A short mark means one record places the person here.</p>`:'<span id="cursor"></span>'}</div>`);
+
+add('story','Story',D.chapters.length,`<div class="wrap">${head('The story',inline(H.summary||''))}${D.chapters.map(c=>`<article class="chapter" id="ch-${esc(c.id)}"><div class="side"><div class="when">${esc(years(c.from,c.to,'now'))}</div><button class="go" type="button" data-y="${Math.max(START,yr(c.see||c.from))}">See the house in ${Math.max(START,yr(c.see||c.from))}</button></div><div class="body"><h2>${esc(c.title)}</h2>${rich(c.text)}</div></article>`).join('')}</div>`);
+
+add('people','People',D.people.length,`<div class="wrap">${head('People',D.withheld?`${D.withheld} ${D.withheld>1?'people who are or may be living are':'person who is or may be living is'} left out for privacy.`:'')}<div class="grid">${D.people.map(p=>`<button class="card" type="button" data-p="${p.id}"><h3>${esc(p.name)}</h3><span class="soft">${esc(p.role||'')}</span><span>${p.stays?.length?'Here '+p.stays.map(s=>esc(years(s.from,s.to))).join(', '):'Not shown to have lived here'}</span></button>`).join('')}</div>
+${D.households.length?`<h2 class="sub">Households, as recorded</h2>${D.households.map(h=>`<div class="item"><h3>${esc(h.title)} ${cites(h.sources)}</h3>${tbl(['Name','Relation','Age','Birthplace','Occupation','Note'],h.members.map(m=>[m.person&&P[m.person]?`<button class="name" type="button" data-p="${m.person}">${esc(m.name)}</button>`:esc(m.name),esc(m.relation),esc(m.age),esc(m.birthplace),esc(m.occupation),esc(m.note)]))}${rich(h.note)}</div>`).join('')}`:''}</div>`);
+function tbl(h,rows){const use=h.map((_,i)=>rows.some(r=>r[i]));return`<div class="scroll"><table class="stack"><thead><tr>${h.filter((_,i)=>use[i]).map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>use[i]?`<td data-l="${h[i]}"${c?'':' class="no"'}>${c||''}</td>`:'').join('')}</tr>`).join('')}</tbody></table></div>`}
+
+const LT={proven:'Deed cited',inferred:'Inferred',gap:'Gap'};
+add('ownership','Ownership',D.ownership.length,`<div class="wrap">${head('Chain of title','A solid link means a deed joins one owner to the next. A broken link is inferred or missing.')}<div>${D.ownership.map((o,i)=>`<div class="link ${esc(o.link)}" id="own-${i}"><div class="when">${esc(cap(show(o.from)))}</div><div class="rail"><i></i></div><div class="txt"><h3>${esc(o.link==='gap'?'Owner not traced':names(o.owners))}</h3><p><span class="lv ${o.link==='proven'?'documented':o.link==='gap'?'gap':'possible'}">${LT[o.link]||''}</span> ${cites(o.sources)}</p>${[['Until',o.to?show(o.to):'latest record found'],['From',o.grantor],['By',o.instrument],['Reference',o.reference],['Price',o.price]].filter(x=>x[1]).length?`<dl>${[['Until',o.to?show(o.to):'latest record found'],['Seller',o.grantor],['Instrument',o.instrument],['Reference',o.reference],['Price',o.price]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>`:''}${rich(o.note)}</div></div>`).join('')}</div></div>`);
+
+add('building','Building',D.building.length,`<div class="wrap">${head('The building',[H.built&&'Built '+esc(H.built_text||show(H.built)),H.parcel&&'Parcel: '+esc(H.parcel)].filter(Boolean).join('. '))}<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))">${D.building.map(b=>`<div class="card">${plan(b,1)}<span class="soft">${esc(b.when||years(b.from,b.to,'now'))}</span><h3>${esc(b.title)}</h3><div>${rich(b.text)}${left(b.sources,b.text)}</div></div>`).join('')}</div>${D.building.some(b=>b.plan)?`<p class="small soft" style="margin-top:14px">Plans are sketches made from the written records, not to scale. Rose is brick, yellow is wood frame, blue is stone, and a dashed edge is an open porch.</p>`:''}
+${H.former_addresses?.length?`<h2 class="sub">Earlier addresses</h2>${H.former_addresses.map(a=>`<p><strong>${esc(a.address)}</strong> ${a.from||a.to?esc([a.from&&'from '+show(a.from),a.to&&'until '+show(a.to)].filter(Boolean).join(', ')+'.'):''} ${inline(a.note||'')} ${cites(a.sources)}</p>`).join('')}`:''}</div>`);
+
+const cats=[...new Set(D.events.map(e=>e.category))];
+add('timeline','Timeline',D.events.length,`<div class="wrap">${head('Timeline')}<div class="chips" id="cats"><button type="button" aria-pressed="true" data-c="">Everything</button>${cats.map(c=>`<button type="button" aria-pressed="false" data-c="${esc(c)}">${esc(cap(c))}</button>`).join('')}</div>${[...D.events].sort((a,b)=>num(a.date)-num(b.date)).map(e=>`<div class="ev" data-cat="${esc(e.category)}"><time>${esc(cap(show(e.date)))}</time><div><h3>${esc(e.title)}</h3>${rich(e.text)}${e.confidence==='documented'?'':lv(e.confidence)} ${cites(e.sources)}</div></div>`).join('')}</div>`);
+
+const span=END-BUILT+1,yrs=[...Array(Math.max(span,0))].map((_,i)=>BUILT+i),share=f=>span>0?Math.round(yrs.filter(f).length/span*100):0;
+const SEEN={image:'Read from an image of the record',transcript:'Read from a transcript or notes',cited:'Not read directly'};
+const types=[...new Set(D.sources.map(s=>s.type))];
+add('evidence','Evidence',D.sources.length,`<div class="wrap">${head('The evidence','Every numbered mark in this history opens one of these records.')}<div class="stats"><div><b>${share(y=>owners(y).some(o=>o.link!=='gap'))}%</b>of years since it was built have a known owner</div><div><b>${share(y=>home(y).length)}%</b>of years have a named resident</div><div><b>${D.sources.filter(s=>s.seen==='image').length} of ${D.sources.length}</b>records were seen as images. ${[[D.sources.filter(s=>s.seen==='transcript').length,'read as transcripts or notes'],[D.sources.filter(s=>s.seen==='cited').length,'known only through another work']].filter(x=>x[0]).map(x=>`${x[0]} ${x[0]>1?'were':'was'} ${x[1]}`).join(', and ')}.</div></div>
+<div class="chips" id="types"><button type="button" aria-pressed="true" data-c="">All records</button>${types.map(c=>`<button type="button" aria-pressed="false" data-c="${esc(c)}">${esc(cap(c))}</button>`).join('')}</div>${D.sources.map(s=>`<div class="src" data-cat="${esc(s.type)}"><b>${esc(s.id)}</b><div><button class="name" type="button" data-s="${esc(s.id)}">${esc(s.title||s.citation)}</button><div class="small soft">${esc(cap(s.type))}. ${esc(s.date?show(s.date)+'. ':'')}${SEEN[s.seen]||''}${s.image_data?', scan included':''}.</div></div></div>`).join('')}
+${D.search_log.length?`<h2 class="sub">Where we looked</h2>${tbl(['Date','Where','Search','Result','Note'],D.search_log.map(l=>[l.date?esc(show(l.date)):'',esc(l.where),esc(l.query),esc(cap(l.result)),esc(l.note)]))}`:''}</div>`);
+
+add('questions','Open questions',D.conflicts.length+D.questions.length,`<div class="wrap">${head('What we are not sure of')}${D.conflicts.length?`<h2 class="sub" style="font-size:24px;margin-top:0">Where the records disagree</h2>${D.conflicts.map(c=>`<div class="item"><h3>${esc(c.question)}</h3><div class="versions">${c.versions.map(v=>`<div>${inline(v.claim)} ${cites(v.sources)}</div>`).join('')}</div><p><strong>Finding.</strong> ${inline(c.finding)}</p></div>`).join('')}`:''}
+${D.questions.length?`<h2 class="sub" style="font-size:24px">Still to find</h2>${D.questions.map(q=>`<div class="item"><h3>${esc(q.question)}</h3>${rich(q.why)}<p><strong>Next step.</strong> ${inline(q.next_step||'Not decided')}</p></div>`).join('')}`:''}</div>`);
+
+if(H.notice)$('#notice').innerHTML=`<div class="notice"><p class="wrap">${esc(H.notice)}</p></div>`;
+$('#tabs').innerHTML=V.map(v=>`<a href="#${v.id}" id="t-${v.id}">${v.label}</a>`).join('');
+$('#main').innerHTML=V.map(v=>`<section id="${v.id}" aria-labelledby="t-${v.id}" hidden>${v.body}</section>`).join('');
+$('#foot').textContent=`${H.address}, ${H.place}. Covers events up to ${show(H.as_of)}. This history covers what the records found so far can support, and is not a legal title search.`;
+document.documentElement.style.setProperty('--sl','190px');
+
+// ---- year dial
+let Y;const marks=[...new Set([START,BUILT,...D.ownership.map(o=>yr(o.from)),...D.building.map(b=>yr(b.from)),...D.events.map(e=>yr(e.date)),...D.people.flatMap(p=>(p.stays||[]).flatMap(s=>[yr(s.from),yr(s.to)])),END])].filter(y=>y>=START&&y<=END).sort((a,b)=>a-b);
+function setYear(y){Y=Math.max(START,Math.min(END,y));$('#yr').textContent=Y;$('#range').value=Y;$('#range').setAttribute('aria-valuetext',Y);
+ const o=owners(Y),h=home(Y),b=phase(Y),ev=D.events.filter(e=>yr(e.date)===Y),known=o.filter(x=>x.link!=='gap'),last=known.at(-1);
+ const own=!known.length?'The owner this year has not been traced.':known.length>1?`The house changed hands. ${cap(names([...new Set(known.map(x=>x.short||names(x.owners)))]))} each held it this year.`:`${known[0].short||names(known[0].owners)} owned it.`;
+ const res=Y<BUILT?'The house had not been built yet.':h.length?`${h.length===1?'One person is':(['','','Two','Three','Four','Five','Six','Seven','Eight','Nine'][h.length]||h.length)+' people are'} placed here by the records.`:'No record found so far names anyone living here.';
+ $('#now').textContent=`${own} ${res}`;$('#wh').textContent=`At home in ${Y}`;
+ $('#who').innerHTML=h.length?h.map(({p,s})=>`<li><button type="button" data-p="${p.id}">${esc(p.name)}</button><br><span class="soft">${[esc(s.role),age(p,Y)].filter(Boolean).join(', ')}</span> ${s.confidence==='documented'?'':lv(s.confidence)}</li>`).join(''):`<li class="soft">${Y<BUILT?'The lot was still empty.':'Nobody is named. That is a gap in the records found, not proof that the house stood empty.'}</li>`;
+ $('#ow').innerHTML=o.length?o.map(x=>`<p><strong>${esc(x.link==='gap'?'Not traced':names(x.owners))}</strong><br><span class="soft">${esc(cap(range(x.from,x.to,'latest record found')))}</span> ${x.link==='inferred'?lv('probable').replace('Probable','Inferred'):''} ${cites(x.sources)}</p>`).join(''):'<p class="soft">Not traced.</p>';
+ const near=ev.length?ev:[...D.events].filter(e=>yr(e.date)<Y).sort((a,b)=>num(b.date)-num(a.date)).slice(0,1);
+ $('#hap').innerHTML=(ev.length?'':near.length?`<p class="soft">Nothing found for ${Y}. The last event before it:</p>`:'<p class="soft">Nothing found this early.</p>')+near.map(e=>`<p><strong>${esc(cap(show(e.date)))}.</strong> ${esc(e.title)} ${e.confidence==='documented'?'':lv(e.confidence)} ${cites(e.sources)}</p>`).join('');
+ $('#plan').hidden=!b?.plan;$('#plan').innerHTML=b?.plan?plan(b)+`<figcaption>${esc(b.title)}. Sketch plan, not to scale. ${cites(b.sources)}</figcaption>`:`<figcaption>${esc(b?.title||'')}</figcaption>`;
+ $('#cursor').style.left=pc(Y+.5)+'%'}
+$('#range').addEventListener('input',e=>setYear(+e.target.value));
+$('#prev').addEventListener('click',()=>setYear([...marks].reverse().find(m=>m<Y)??START));
+$('#next').addEventListener('click',()=>setYear(marks.find(m=>m>Y)??END));
+
+// ---- drawer
+const drawer=$('#drawer'),open=html=>{$('#din').innerHTML=`<button class="x" type="button" data-close>Close</button>${html}`;if(!drawer.open)drawer.showModal();drawer.scrollTop=0};
+const person=id=>{const p=P[id];if(!p)return;const ev=D.events.filter(e=>e.people?.includes(id)).sort((a,b)=>num(a.date)-num(b.date));
+ open(`<h2>${esc(p.name)}</h2><dl>${[['Born',p.born&&show(p.born)+(p.birthplace?', '+p.birthplace:'')],['Died',p.died&&show(p.died)+(p.deathplace?', '+p.deathplace:'')],['Also as',p.aka?.join(', ')],['Work',p.occupation]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}</dl>${rich(p.bio)}<p>${left(p.sources,p.bio)}</p>
+ ${p.stays?.length?`<h3>Time in the house</h3>${p.stays.map(s=>`<p>${esc(cap(show(s.from)))}${s.to&&s.to!==s.from?' to '+esc(show(s.to)):''}${s.role?', '+esc(s.role):''}. ${lv(s.confidence)} ${cites(s.sources)}${s.note?'<br><span class="soft">'+inline(s.note)+'</span>':''}</p>`).join('')}<button class="go" type="button" data-y="${yr(p.stays[0].from)}">See the house in ${yr(p.stays[0].from)}</button>`:''}
+ ${p.relations?.length?`<h3>Family and connections</h3>${p.relations.filter(r=>P[r.to]).map(r=>`<p>${esc(cap(r.type))} <button class="name" type="button" data-p="${r.to}">${esc(P[r.to].name)}</button></p>`).join('')}`:''}
+ ${ev.length?`<h3>In the timeline</h3>${ev.map(e=>`<p><strong>${esc(cap(show(e.date)))}.</strong> ${esc(e.title)} ${cites(e.sources)}</p>`).join('')}`:''}`)};
+const source=id=>{const s=S[id];if(!s)return;
+ open(`<h2>${esc(s.title||s.citation)}</h2>${s.image_data?`<div class="scan" title="Select to zoom"><img src="${s.image_data}" alt="${esc(s.alt||'Scan of '+(s.title||'the record'))}"></div>`:''}${s.transcript?`<h3>What it says</h3><div class="quote">${esc(s.transcript)}</div>`:''}
+ <dl>${[['Record',cap(s.type)],['Date',s.date&&show(s.date)],['Citation',s.citation],['Held by',s.repository],['How read',SEEN[s.seen]],['Rights',s.rights]].filter(x=>x[1]).map(x=>`<dt>${x[0]}</dt><dd>${esc(x[1])}</dd>`).join('')}${s.cited_in?`<dt>Cited in</dt><dd>${cites([s.cited_in])} ${esc(S[s.cited_in]?.title)}</dd>`:''}${/^https?:\/\//.test(s.url||'')?`<dt>Link</dt><dd><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.url)}</a></dd>`:''}</dl>${rich(s.notes)}`)};
+
+// ---- search
+const IDX=[...D.people.map(p=>({t:p.name,k:'Person',x:[p.role,p.occupation,p.bio,...(p.aka||[])],go:()=>person(p.id)})),...D.events.map(e=>({t:`${cap(show(e.date))}: ${e.title}`,k:'Event',x:[e.text],go:()=>{setYear(yr(e.date));nav('house')}})),
+ ...D.ownership.filter(o=>o.link!=='gap').map((o)=>({t:names(o.owners),k:'Owner, from '+show(o.from),x:[o.note,o.reference,o.grantor],go:()=>nav('ownership','own-'+D.ownership.indexOf(o))})),...D.chapters.map(c=>({t:c.title,k:'Story',x:[c.text],go:()=>nav('story','ch-'+c.id)})),
+ ...D.sources.map(s=>({t:s.title||s.citation,k:'Record '+s.id,x:[s.citation,s.transcript,s.notes],go:()=>source(s.id)}))].map(i=>({...i,all:[i.t,i.k,...i.x].join(' ').toLowerCase()}));
+let hits=[];const hunt=()=>{const w=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean);hits=w.length?IDX.filter(i=>w.every(x=>i.all.includes(x))).sort((a,b)=>w.every(x=>b.t.toLowerCase().includes(x))-w.every(x=>a.t.toLowerCase().includes(x))).slice(0,30):[];
+ $('#hits').innerHTML=hits.map((h,i)=>`<button type="button" data-h="${i}"><strong>${esc(h.t)}</strong><br><span class="small soft">${esc(h.k)}</span></button>`).join('')||(w.length?'<p style="padding:12px 6px">Nothing matches. Try a surname or a year.</p>':'')};
+$('#q').addEventListener('input',hunt);$('#q').addEventListener('keydown',e=>{if(e.key==='Enter'&&hits[0]){$('#search').close();hits[0].go()}});
+const seek=()=>{$('#search').showModal();$('#q').select()};$('#find').addEventListener('click',seek);
+
+// ---- moving around
+/* Some viewers show the page inside a frame that refuses history changes, so the view never depends on the address. */
+const mark=(id,push)=>{try{history[push?'pushState':'replaceState'](null,'','#'+id)}catch(e){}};
+const route=want=>{let id=typeof want==='string'?want:location.hash.slice(1);const at=/^y(\d{4})$/.exec(id);if(at){setYear(+at[1]);id='house'}const v=V.find(x=>x.id===id)||V[0];for(const x of V){$('#'+x.id).hidden=x!==v;const t=$('#t-'+x.id);x===v?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current')}
+ const t=$('#t-'+v.id);$('#tabs').scrollLeft=t.offsetLeft-$('#tabs').offsetLeft-20};
+const nav=(id,at)=>{if(location.hash!=='#'+id)mark(id);route(id);at?document.getElementById(at)?.scrollIntoView():scrollTo(0,0)};
+$('#tabs').addEventListener('click',e=>{const a=e.target.closest('a');if(a){e.preventDefault();const id=a.hash.slice(1);mark(id,true);route(id);scrollTo(0,0)}});
+addEventListener('hashchange',()=>route());addEventListener('popstate',()=>route());
+document.addEventListener('click',e=>{const b=e.target.closest('button'),d=b?.dataset;
+ if(e.target===drawer||e.target===$('#search'))return e.target.close();
+ const sc=e.target.closest('.scan');if(sc)return sc.classList.toggle('big');
+ if(d){if('close'in d)return b.closest('dialog').close();if(d.h){$('#search').close();return hits[+d.h].go()}
+  if(d.y){drawer.open&&drawer.close();setYear(+d.y);return nav('house')}
+  if(d.o)return nav('ownership','own-'+d.o);
+  if('c'in d){const bx=b.parentElement;bx.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));bx.parentElement.querySelectorAll('[data-cat]').forEach(x=>x.hidden=!!d.c&&x.dataset.cat!==d.c);return}}
+ if(d?.s)return source(d.s);if(d?.p)return person(d.p);
+ const t=e.target.closest('.track');if(t){const r=t.getBoundingClientRect();setYear(START+Math.floor((e.clientX-r.left)/r.width*(END+1-START)))}});
+addEventListener('keydown',e=>{if(e.key==='/'&&!drawer.open&&!$('#search').open&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();seek()}});
+const mq=matchMedia('(max-width:760px)'),sl=()=>document.documentElement.style.setProperty('--sl',mq.matches?'0px':'190px');mq.addEventListener('change',sl);sl();
+const full=marks.map(y=>[home(y).length,y]).sort((a,b)=>b[0]-a[0]||a[1]-b[1])[0];
+setYear(yr(H.open_on)||(full&&full[0]?full[1]:BUILT));route();
+}
+</script>
+</body>
+</html>

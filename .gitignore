@@ -1,0 +1,4 @@
+# House folders can name living people. Keep your own runs out of this repository.
+/houses/
+__pycache__/
+.DS_Store

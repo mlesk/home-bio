@@ -1,0 +1,1511 @@
+{
+ "house": {
+  "name": "227 Duffield Street",
+  "address": "227 Duffield Street",
+  "place": "Brooklyn, New York",
+  "tagline": "A mason's row house that has held abolitionists, lodgers, a sandwich shop and a fight to save it.",
+  "built": "~1849",
+  "built_text": "about 1848 to 1851",
+  "open_on": "1855",
+  "parcel": "Block 146, Lot 15",
+  "summary": "In 1851 a cotton merchant's wife bought a new brick house at the edge of downtown Brooklyn. She and her husband had spent twenty years fighting slavery. The house stayed in their family for seventy years, then took in boarders, grew a shop front, and was nearly pulled down twice. [S1]",
+  "former_addresses": [
+   {
+    "address": "141 Duffield Street",
+    "from": "1851",
+    "note": "The original number. The date of the change is not known.",
+    "sources": [
+     "S1"
+    ]
+   }
+  ],
+  "as_of": "2021-03-11",
+  "notice": "Worked example. It was made from one published report and one news article, both read on December 25, 2026. The deeds and census sheets they cite have not been read."
+ },
+ "sources": [
+  {
+   "id": "S1",
+   "type": "report",
+   "title": "Landmark designation report, 2021",
+   "date": "2021-02-02",
+   "citation": "New York City Landmarks Preservation Commission, Harriet and Thomas Truesdell House, Designation List 522, LP-2645, February 2, 2021. Report by Marianne Hurley.",
+   "repository": "NYC Landmarks Preservation Commission",
+   "seen": "image",
+   "url": "https://s-media.nyc.gov/agencies/lpc/lp/2645.pdf",
+   "accessed": "2026-12-25",
+   "notes": "A secondary source with footnotes to deeds, censuses, maps, directories and certificates of occupancy. All 26 pages were read for this example. Records it cites are listed here on their own and marked as not read directly."
+  },
+  {
+   "id": "S2",
+   "type": "deed",
+   "title": "Deed to Caleb H. and Amelia Baldwin, 1848",
+   "date": "1848-09-25",
+   "citation": "Kings County Office of the Register, Index to Deeds, Liber 184, page 502, September 25, 1848.",
+   "repository": "Kings County Office of the Register",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 37."
+  },
+  {
+   "id": "S3",
+   "type": "deed",
+   "title": "Deed to Robert Bonnell, 1849",
+   "date": "1849-02-06",
+   "citation": "Kings County Office of the Register, Index to Deeds, Liber 190, page 343, February 6, 1849.",
+   "repository": "Kings County Office of the Register",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 38, which says the price was three times what Baldwin had paid."
+  },
+  {
+   "id": "S4",
+   "type": "deed",
+   "title": "Deed to Harriet L. Truesdell, 1851",
+   "date": "1851-06-05",
+   "citation": "Kings County Office of the Register, Index to Deeds, Liber 248, page 403, June 5, 1851. Robert G. and Mary A. Bonnell to Harriet L. Truesdell.",
+   "repository": "Kings County Office of the Register",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnotes 39 and 50."
+  },
+  {
+   "id": "S5",
+   "type": "census",
+   "title": "New York State census, 1855",
+   "date": "1855",
+   "citation": "New York State Census, 1855, Kings County, Truesdell household.",
+   "repository": "New York State census records",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in the text on page 13 and in endnote 51."
+  },
+  {
+   "id": "S6",
+   "type": "census",
+   "title": "United States census, 1860",
+   "date": "1860",
+   "citation": "United States Census, 1860, Kings County, New York, Truesdell household.",
+   "repository": "National Archives",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 51 for one servant, Ann Breckon. The report does not list the rest of the household."
+  },
+  {
+   "id": "S7",
+   "type": "map",
+   "title": "Perris fire insurance map, 1855",
+   "date": "1855",
+   "citation": "William Perris, Maps of the City of Brooklyn (New York, 1855), Vol. 2, Plate 28.",
+   "repository": "New York Public Library, Map Division",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 40."
+  },
+  {
+   "id": "S8",
+   "type": "map",
+   "title": "Hyde atlas of Brooklyn, 1916-20",
+   "date": "1916",
+   "citation": "E. B. Hyde & Co., Atlas of the Borough of Brooklyn (New York, 1916-20), Vol. 1, Plate 28.",
+   "repository": "E. B. Hyde & Co.",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 41."
+  },
+  {
+   "id": "S9",
+   "type": "map",
+   "title": "Sanborn fire insurance map, 1938",
+   "date": "1938",
+   "citation": "Sanborn Map Company, Insurance Maps of Brooklyn, New York (New York, 1938).",
+   "repository": "Sanborn Map Company",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 42."
+  },
+  {
+   "id": "S10",
+   "type": "census",
+   "title": "United States census, 1910",
+   "date": "1910",
+   "citation": "United States Census, 1910, Kings County, New York.",
+   "repository": "National Archives",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 66. The report says the house was a rental with lodgers but does not name them."
+  },
+  {
+   "id": "S11",
+   "type": "deed",
+   "title": "Deed from Matilda W. Truesdell to Samuel A. Dunn, 1921",
+   "date": "1921-04-01",
+   "citation": "Kings County Office of the Register, Index to Deeds, Liber 4029, page 172, April 1, 1921.",
+   "repository": "Kings County Office of the Register",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 67, which also describes the two later sales that year."
+  },
+  {
+   "id": "S12",
+   "type": "permit",
+   "title": "Certificate of occupancy, 1932",
+   "date": "1932",
+   "citation": "New York City Department of Buildings, Certificate of Occupancy, 1932.",
+   "repository": "NYC Department of Buildings",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnotes 42 and 68: one family and 10 boarders."
+  },
+  {
+   "id": "S13",
+   "type": "permit",
+   "title": "Certificate of occupancy, 1933",
+   "date": "1933",
+   "citation": "New York City Department of Buildings, Certificate of Occupancy, 1933.",
+   "repository": "NYC Department of Buildings",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnotes 42 and 69: luncheonette and sandwich shop at the basement and first story, one family on the second, four boarders on the third."
+  },
+  {
+   "id": "S14",
+   "type": "deed",
+   "title": "Deed to 227 Duffield Street Corporation, 1948",
+   "date": "1948-01-10",
+   "citation": "Kings County Office of the Register, Index to Deeds, Liber 7246, page 267, January 10, 1948.",
+   "repository": "Kings County Office of the Register",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 70."
+  },
+  {
+   "id": "S15",
+   "type": "newspaper",
+   "title": "Letter to William Lloyd Garrison, The Liberator, 1835",
+   "date": "1835-04-15",
+   "citation": "The Liberator (Boston), letter datelined Providence, April 15, 1835. Reproduced in LP-2645, page 24.",
+   "repository": "The Liberator",
+   "seen": "image",
+   "url": "https://s-media.nyc.gov/agencies/lpc/lp/2645.pdf",
+   "accessed": "2026-12-25",
+   "image": "evidence/liberator-1835.jpg",
+   "alt": "Newspaper clipping listing the officers of the Providence Ladies' Anti-Slavery Society",
+   "rights": "Published 1835, public domain in the United States.",
+   "transcript": "Miss Anna Lockwood, Corresponding Sec.\nMiss Mary C. Goss, Recording Sec.\nMrs. Harriet L. Truesdell, Treasurer.",
+   "notes": "Only the lines that name the officers are transcribed here. April 15 is the date on the letter, not necessarily the date of the issue."
+  },
+  {
+   "id": "S16",
+   "type": "newspaper",
+   "title": "First of August, New-York Daily Times, 1855",
+   "date": "1855-08-02",
+   "citation": "\"First of August,\" New-York Daily Times, August 2, 1855, page 1. Reproduced in LP-2645, page 25.",
+   "repository": "New-York Daily Times",
+   "seen": "image",
+   "url": "https://s-media.nyc.gov/agencies/lpc/lp/2645.pdf",
+   "accessed": "2026-12-25",
+   "image": "evidence/times-1855.jpg",
+   "alt": "Newspaper headline and a paragraph on notable men in the audience",
+   "rights": "Published 1855, public domain in the United States.",
+   "transcript": "Mr. THOS. TRUESDALE, a cotton merchant of New-York, with his family",
+   "notes": "Headline and one paragraph, joined in one image. The family name is spelled Truesdale."
+  },
+  {
+   "id": "S17",
+   "type": "book",
+   "title": "Letters of William Lloyd Garrison",
+   "date": "1854-10-19",
+   "citation": "Walter M. Merrill and Louis Ruchames, eds., The Letters of William Lloyd Garrison, Vol. 4, page 321, letter of October 19, 1854.",
+   "repository": "Harvard University Press",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 63."
+  },
+  {
+   "id": "S18",
+   "type": "newspaper",
+   "title": "Marriage of Mary Truesdell, Brooklyn Daily Eagle, 1844",
+   "date": "1844-05-08",
+   "citation": "Brooklyn Daily Eagle, May 8, 1844.",
+   "repository": "Brooklyn Daily Eagle",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 48."
+  },
+  {
+   "id": "S19",
+   "type": "report",
+   "title": "Underground Railroad research report, 2007",
+   "date": "2007-02",
+   "citation": "Allee, King, Rosen, Fleming, Inc. (AKRF), Research Report on the Potential Underground Railroad Association of the Duffield Street and Gold Street Properties in Downtown Brooklyn, with Appendix D, February 2007.",
+   "repository": "AKRF",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnotes 34, 38, 55, 65 and 72."
+  },
+  {
+   "id": "S20",
+   "type": "photo",
+   "title": "Tax photograph, 1939-41",
+   "date": "1939",
+   "citation": "1940s Tax Department Photographs, 1939-41, 227 Duffield Street. Reproduced in LP-2645, page 23.",
+   "repository": "Municipal Archives, City of New York",
+   "seen": "image",
+   "url": "https://s-media.nyc.gov/agencies/lpc/lp/2645.pdf",
+   "accessed": "2026-12-25",
+   "notes": "Viewed in the report. Not copied here because the archive may hold rights in it. The sign over the shop front reads Delicatessen and Restaurant."
+  },
+  {
+   "id": "S21",
+   "type": "newspaper",
+   "title": "City buys the house, Brownstoner, 2021",
+   "date": "2021-03-11",
+   "citation": "Kevin Duggan, \"City Purchases Recently Landmarked Downtown Brooklyn Abolitionist Home for $3.2 Million,\" Brownstoner, March 11, 2021.",
+   "repository": "Brownstoner",
+   "seen": "transcript",
+   "url": "https://www.brownstoner.com/architecture/downtown-brooklyn-landmark-227-duffield-street-abolitionist-truesdell-underground-railroad-nyc-buys/",
+   "accessed": "2026-12-25",
+   "notes": "A web article, read as page text."
+  },
+  {
+   "id": "S22",
+   "type": "other",
+   "title": "City listing of the building, 1993",
+   "date": "1993",
+   "citation": "New York City Department of Buildings, building record listing a 1-3 family, store and office building, 1993.",
+   "repository": "NYC Department of Buildings",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 71 for the 1993 change of owner. It is not a deed."
+  },
+  {
+   "id": "S23",
+   "type": "other",
+   "title": "Research on the Truesdells, Village Views, 2006",
+   "date": "2006-12",
+   "citation": "Ron Kopnicki, Matt McGhee and Christabel Gough, Village Views, Vol. X, No. 1 (Society for the Architecture of the City, December 2006), pages 11, 19-26.",
+   "repository": "Society for the Architecture of the City",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnotes 26, 43, 44, 49, 53, 56 and 62 for the Truesdells' family and business life."
+  },
+  {
+   "id": "S24",
+   "type": "newspaper",
+   "title": "Obituary of Joy Chatel, 2014",
+   "date": "2014-01-16",
+   "citation": "\"Mama Joy Chatel Passes Away,\" Brooklyn Downtown Star, January 16, 2014.",
+   "repository": "Brooklyn Downtown Star",
+   "seen": "cited",
+   "cited_in": "S1",
+   "notes": "Cited in endnote 72."
+  }
+ ],
+ "people": [
+  {
+   "id": "harriet",
+   "name": "Harriet Lee Truesdell",
+   "aka": [
+    "Harriet L. Truesdell"
+   ],
+   "role": "Owner, abolitionist organizer",
+   "born": "1786-07-10",
+   "birthplace": "Providence, Rhode Island",
+   "died": "1862-06-29",
+   "deathplace": "Brooklyn",
+   "occupation": "Officer of the Providence Ladies' Anti-Slavery Society",
+   "bio": "The 1851 deed is in her name, not her husband's. [S4] In Providence she helped found the Ladies' Anti-Slavery Society, and in 1838 she was a Rhode Island delegate to the Anti-Slavery Convention of American Women in Philadelphia, where a mob burned down the meeting hall. [S1] She lived in this house for eleven years and died in it.",
+   "relations": [
+    {
+     "type": "wife of",
+     "to": "thomas"
+    },
+    {
+     "type": "mother of",
+     "to": "abby"
+    },
+    {
+     "type": "mother of",
+     "to": "julia"
+    },
+    {
+     "type": "grandmother of",
+     "to": "harriet-ii"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1851-06-05",
+     "to": "1862-06-29",
+     "role": "Owner",
+     "confidence": "documented",
+     "sources": [
+      "S1",
+      "S4",
+      "S5"
+     ]
+    }
+   ],
+   "sources": [
+    "S1",
+    "S4",
+    "S15",
+    "S23"
+   ]
+  },
+  {
+   "id": "thomas",
+   "name": "Thomas Truesdell",
+   "aka": [
+    "Thomas Truesdale",
+    "Thomas Truesdall"
+   ],
+   "role": "Merchant, abolitionist",
+   "born": "1789-07-10",
+   "birthplace": "Woodstock, Connecticut",
+   "died": "1874-03-10",
+   "deathplace": "Cedar Grove, New Jersey",
+   "occupation": "Import-export merchant, Manhattan",
+   "bio": "He built his wife's family grocery business into an import and export firm that sold tea, spices, wine, tobacco and cotton. [S1,S23] He was also a founding member of the Rhode Island and New England anti-slavery societies. [S1] The *Times* called him a cotton merchant in the same line that counted him among the good anti-slavery men. [S16]",
+   "relations": [
+    {
+     "type": "husband of",
+     "to": "harriet"
+    },
+    {
+     "type": "father of",
+     "to": "thomas-jr"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1851-06-05",
+     "to": "1863",
+     "role": "Head of household",
+     "confidence": "documented",
+     "sources": [
+      "S1",
+      "S5"
+     ]
+    }
+   ],
+   "sources": [
+    "S1",
+    "S5",
+    "S16",
+    "S23"
+   ]
+  },
+  {
+   "id": "abby",
+   "name": "Abby Truesdell",
+   "role": "Daughter",
+   "bio": "She is listed in the 1855 household as a daughter. [S5] The report gives no surname or age for her, so the surname here is assumed.",
+   "relations": [
+    {
+     "type": "daughter of",
+     "to": "harriet"
+    },
+    {
+     "type": "sister of",
+     "to": "julia"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1855",
+     "to": "1855",
+     "role": "Daughter",
+     "confidence": "documented",
+     "sources": [
+      "S5"
+     ],
+     "note": "One census names her here. How long she stayed is not known."
+    }
+   ],
+   "sources": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "julia",
+   "name": "Julia Truesdell",
+   "role": "Daughter",
+   "bio": "She is listed in the 1855 household as a daughter. [S5] The report gives no surname or age for her, so the surname here is assumed.",
+   "relations": [
+    {
+     "type": "daughter of",
+     "to": "harriet"
+    },
+    {
+     "type": "sister of",
+     "to": "abby"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1855",
+     "to": "1855",
+     "role": "Daughter",
+     "confidence": "documented",
+     "sources": [
+      "S5"
+     ],
+     "note": "One census names her here. How long she stayed is not known."
+    }
+   ],
+   "sources": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "harriet-ii",
+   "name": "Harriet L. (granddaughter)",
+   "role": "Granddaughter",
+   "bio": "A granddaughter who shared her grandmother's name was in the house in 1855. [S5] The report does not give her surname, her age or her parents.",
+   "relations": [
+    {
+     "type": "granddaughter of",
+     "to": "harriet"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1855",
+     "to": "1855",
+     "role": "Granddaughter",
+     "confidence": "documented",
+     "sources": [
+      "S5"
+     ]
+    }
+   ],
+   "sources": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "elizabeth",
+   "name": "Elizabeth Harris",
+   "role": "Servant",
+   "born": "~1836",
+   "birthplace": "North Carolina",
+   "occupation": "Servant",
+   "bio": "She was 19, Black, and born in North Carolina, a slave state, and had been in New York for two years when the census taker called in 1855. [S1,S5] The records found so far do not say whether she was born free, or how she came north. By 1860 she was gone from the house. [S1]",
+   "stays": [
+    {
+     "from": "1855",
+     "to": "1855",
+     "role": "Servant",
+     "confidence": "documented",
+     "sources": [
+      "S5"
+     ],
+     "note": "Not in the household by 1860."
+    }
+   ],
+   "sources": [
+    "S1",
+    "S5"
+   ]
+  },
+  {
+   "id": "ann",
+   "name": "Ann Breckon",
+   "role": "Servant",
+   "birthplace": "Nova Scotia",
+   "occupation": "Servant",
+   "bio": "She was the one servant in the house in 1860, and came from Nova Scotia. [S1,S6] So did Charles W. Frederickson, who had married the Truesdells' daughter Mary in 1844. [S18] Whether that is more than coincidence is an open question.",
+   "stays": [
+    {
+     "from": "1860",
+     "to": "1860",
+     "role": "Servant",
+     "confidence": "documented",
+     "sources": [
+      "S6"
+     ]
+    }
+   ],
+   "sources": [
+    "S1",
+    "S6"
+   ]
+  },
+  {
+   "id": "matilda",
+   "name": "Matilda W. Truesdell",
+   "role": "Last Truesdell owner",
+   "bio": "She was the wife of Thomas Truesdell Jr. and sold the house in 1921, which ended seventy years in one family. [S1,S11] Nothing found so far shows that she lived in it.",
+   "relations": [
+    {
+     "type": "married to",
+     "to": "thomas-jr"
+    }
+   ],
+   "stays": [],
+   "sources": [
+    "S1",
+    "S11"
+   ]
+  },
+  {
+   "id": "thomas-jr",
+   "name": "Thomas Truesdell Jr.",
+   "role": "Son of Thomas's second marriage",
+   "bio": "He was the son of Thomas Truesdell and his second wife, Janet Margery Gunn. [S1] He links the 1851 purchase to the 1921 sale, through his wife Matilda.",
+   "relations": [
+    {
+     "type": "son of",
+     "to": "thomas"
+    },
+    {
+     "type": "married to",
+     "to": "matilda"
+    }
+   ],
+   "stays": [],
+   "deceased_basis": "His father died in 1874",
+   "sources": [
+    "S1"
+   ]
+  },
+  {
+   "id": "abeloff",
+   "name": "Louis Abeloff",
+   "aka": [
+    "Louis Abelff"
+   ],
+   "role": "Owner, 1921 to 1948",
+   "bio": "He held the house for 26 years and rented it as furnished rooms. In 1933 he, or a tenant, put a two-story shop on the front. [S1,S12,S13] No record found so far shows that he lived here.",
+   "stays": [],
+   "sources": [
+    "S1",
+    "S11",
+    "S14"
+   ]
+  },
+  {
+   "id": "albert",
+   "name": "Albert Chatel",
+   "role": "Owner and resident",
+   "died": "1996",
+   "bio": "He lived in the house before he and Joy Chatel became its owners in 1993, and he died in 1996. [S1]",
+   "relations": [
+    {
+     "type": "married to",
+     "to": "joy"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1993",
+     "to": "1996",
+     "role": "Owner",
+     "confidence": "probable",
+     "sources": [
+      "S1"
+     ],
+     "note": "He lived here for some time before 1993. The report does not say since when, or give the date he left."
+    }
+   ],
+   "sources": [
+    "S1",
+    "S22"
+   ]
+  },
+  {
+   "id": "joy",
+   "name": "Joy Chatel",
+   "aka": [
+    "Mama Joy",
+    "Joy M. Chatel"
+   ],
+   "role": "Owner, activist",
+   "died": "2014",
+   "occupation": "Community activist",
+   "bio": "Known to many as Mama Joy, she researched the house and fought to keep it standing. [S1] In 2007 the city dropped it from the list of properties it could take for redevelopment, after a lawsuit by her and others. [S1,S21] Seven years after her death it became a landmark.",
+   "relations": [
+    {
+     "type": "married to",
+     "to": "albert"
+    }
+   ],
+   "stays": [
+    {
+     "from": "1993",
+     "to": "2014",
+     "role": "Owner",
+     "confidence": "probable",
+     "sources": [
+      "S1",
+      "S21",
+      "S24"
+     ],
+     "note": "Press reports call her a resident. The end date is the year she died, and she may have left earlier."
+    }
+   ],
+   "sources": [
+    "S1",
+    "S21",
+    "S24"
+   ]
+  }
+ ],
+ "ownership": [
+  {
+   "id": "o1",
+   "owners": [
+    "John Duffield"
+   ],
+   "from": "<1827",
+   "to": "1829",
+   "link": "inferred",
+   "sources": [
+    "S1"
+   ],
+   "confidence": "probable",
+   "note": "His estate was surveyed by the city in 1827. [S1] How he got the land was not researched."
+  },
+  {
+   "id": "o2",
+   "owners": [
+    "Susan Lawrence"
+   ],
+   "from": "<1829",
+   "to": "1848-09-25",
+   "link": "inferred",
+   "sources": [
+    "S1"
+   ],
+   "confidence": "probable",
+   "grantor": "John Duffield, her father",
+   "note": "She had the lot by 1829. [S1] The report does not name her as the seller in 1848, so the join to the next owner is assumed."
+  },
+  {
+   "id": "o3",
+   "owners": [
+    "Caleb H. Baldwin",
+    "Amelia Baldwin"
+   ],
+   "from": "1848-09-25",
+   "to": "1849-02-06",
+   "link": "inferred",
+   "sources": [
+    "S1",
+    "S2"
+   ],
+   "confidence": "documented",
+   "instrument": "Deed",
+   "reference": "Liber 184, page 502",
+   "note": "The date and page come from a deed index. The seller is not named in the report, so this link is inferred."
+  },
+  {
+   "id": "o4",
+   "owners": [
+    "Robert G. Bonnell",
+    "Mary A. Bonnell"
+   ],
+   "from": "1849-02-06",
+   "to": "1851-06-05",
+   "link": "proven",
+   "sources": [
+    "S1",
+    "S3"
+   ],
+   "confidence": "documented",
+   "short": "Robert Bonnell",
+   "grantor": "Caleb H. Baldwin",
+   "instrument": "Deed",
+   "reference": "Liber 190, page 343",
+   "price": "Three times what Baldwin paid",
+   "note": "Bonnell was a local mason. The jump in price, and a higher tax assessment, suggest that the house went up in these years. [S1]"
+  },
+  {
+   "id": "o5",
+   "owners": [
+    "Harriet L. Truesdell"
+   ],
+   "from": "1851-06-05",
+   "to": "1862-06-29",
+   "link": "proven",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "confidence": "documented",
+   "people": [
+    "harriet"
+   ],
+   "grantor": "Robert G. and Mary A. Bonnell",
+   "instrument": "Deed",
+   "reference": "Liber 248, page 403",
+   "note": "The house was bought in her name."
+  },
+  {
+   "id": "o6",
+   "owners": [
+    "The Truesdell family"
+   ],
+   "from": "1862-06-29",
+   "to": "1921-04-01",
+   "link": "inferred",
+   "sources": [
+    "S1",
+    "S11"
+   ],
+   "confidence": "probable",
+   "people": [
+    "thomas",
+    "matilda"
+   ],
+   "note": "The report says the family kept the house until 1921, and Matilda W. Truesdell signed the deed that year. No will, estate file or deed between 1862 and 1921 has been traced, so who held title in each year is not known."
+  },
+  {
+   "id": "o7",
+   "owners": [
+    "Samuel A. Dunn"
+   ],
+   "from": "1921-04-01",
+   "to": "1921-10-21",
+   "link": "proven",
+   "sources": [
+    "S11"
+   ],
+   "confidence": "documented",
+   "grantor": "Matilda W. Truesdell",
+   "instrument": "Deed",
+   "reference": "Liber 4029, page 172",
+   "note": "Within seven months he sold to Fred C. Robbins and Benjamin Traktman, who sold on to Louis Abeloff. The date of the sale between them is not given."
+  },
+  {
+   "id": "o8",
+   "owners": [
+    "Louis Abeloff"
+   ],
+   "from": "1921-10-21",
+   "to": "1948-01-10",
+   "link": "inferred",
+   "sources": [
+    "S1",
+    "S11"
+   ],
+   "confidence": "documented",
+   "people": [
+    "abeloff"
+   ],
+   "grantor": "Fred C. Robbins and Benjamin Traktman",
+   "instrument": "Deed",
+   "note": "The report gives the date and the parties but no book or page for this deed."
+  },
+  {
+   "id": "o9",
+   "owners": [
+    "227 Duffield Street Corporation"
+   ],
+   "from": "1948-01-10",
+   "to": "1948-01-10",
+   "link": "proven",
+   "sources": [
+    "S1",
+    "S14"
+   ],
+   "confidence": "documented",
+   "grantor": "Louis Abeloff",
+   "instrument": "Deed",
+   "reference": "Liber 7246, page 267",
+   "note": "The deed calls it a domestic corporation. When it sold is not known. A developer's company in the 2010s used nearly the same name, and nothing found connects the two."
+  },
+  {
+   "id": "o10",
+   "owners": [
+    "Not traced"
+   ],
+   "from": "1948-01-10",
+   "to": "1993",
+   "link": "gap",
+   "sources": [
+    "S1"
+   ],
+   "note": "The report goes straight from the 1948 deed to 1993."
+  },
+  {
+   "id": "o11",
+   "owners": [
+    "Albert Chatel",
+    "Joy Chatel"
+   ],
+   "from": "1993",
+   "to": "2015",
+   "link": "inferred",
+   "sources": [
+    "S1",
+    "S21",
+    "S22"
+   ],
+   "confidence": "probable",
+   "people": [
+    "albert",
+    "joy"
+   ],
+   "note": "The 1993 date rests on a buildings record, not a deed. After Albert's death the press describes more than a decade of tangled ownership between the family and investors. [S21]"
+  },
+  {
+   "id": "o12",
+   "owners": [
+    "A developer's company"
+   ],
+   "from": "2015",
+   "to": "2021-03-10",
+   "link": "inferred",
+   "sources": [
+    "S21"
+   ],
+   "confidence": "probable",
+   "price": "$588,000 in total",
+   "not_living": true,
+   "note": "It bought the shares in pieces from different owners between 2015 and 2017. In 2021 one family member told the press that she was still an owner. [S21]"
+  },
+  {
+   "id": "o13",
+   "owners": [
+    "City of New York"
+   ],
+   "from": "2021-03-10",
+   "to": null,
+   "link": "inferred",
+   "sources": [
+    "S21"
+   ],
+   "confidence": "documented",
+   "price": "$3.2 million",
+   "not_living": true,
+   "instrument": "Purchase",
+   "note": "A city spokesman gave the price and the closing date to the press. The deed itself has not been read."
+  }
+ ],
+ "building": [
+  {
+   "id": "b0",
+   "from": "<1827",
+   "to": "1848",
+   "title": "Farmland, then an empty lot",
+   "when": "Before 1848",
+   "text": "Lot 15 appears to have stayed empty until after the Baldwins bought it in 1848. [S1]",
+   "sources": [
+    "S1"
+   ],
+   "plan": {
+    "lot": {
+     "w": 25,
+     "h": 100
+    },
+    "street": "Duffield Street",
+    "shapes": []
+   }
+  },
+  {
+   "id": "b1",
+   "from": "1849",
+   "to": "1932",
+   "title": "A three-story brick row house",
+   "when": "About 1849 to 1932",
+   "text": "Three stories over a raised basement, three windows wide, in a plain Greek Revival style. Open porches ran across the front and the back, and both still show on the atlas of 1916-20. [S1,S8] They came off some time after that.",
+   "sources": [
+    "S1",
+    "S7",
+    "S8"
+   ],
+   "plan": {
+    "lot": {
+     "w": 25,
+     "h": 100
+    },
+    "street": "Duffield Street",
+    "neighbours": [
+     {
+      "x": -25,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "label": "225"
+     },
+     {
+      "x": 25,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "label": "229"
+     }
+    ],
+    "shapes": [
+     {
+      "x": 0,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "material": "brick",
+      "label": "3 stories"
+     },
+     {
+      "x": 0,
+      "y": 40,
+      "w": 25,
+      "h": 8,
+      "material": "frame",
+      "open": true,
+      "label": "Porch"
+     },
+     {
+      "x": 0,
+      "y": 84,
+      "w": 25,
+      "h": 8,
+      "material": "frame",
+      "open": true,
+      "label": "Porch"
+     }
+    ]
+   }
+  },
+  {
+   "id": "b2",
+   "from": "1933",
+   "to": null,
+   "title": "House with a shop on the front",
+   "when": "1933 to now",
+   "text": "The two-story brick front of 1933 reaches the sidewalk. Behind and above it the old brick wall, brownstone lintels, cornice and roofline are still there. [S1] The tax photograph of 1939-41 shows a delicatessen and restaurant. [S20]",
+   "sources": [
+    "S1",
+    "S9",
+    "S13",
+    "S20"
+   ],
+   "plan": {
+    "lot": {
+     "w": 25,
+     "h": 100
+    },
+    "street": "Duffield Street",
+    "neighbours": [
+     {
+      "x": -25,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "label": "225"
+     },
+     {
+      "x": 25,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "label": "229"
+     }
+    ],
+    "shapes": [
+     {
+      "x": 0,
+      "y": 48,
+      "w": 25,
+      "h": 36,
+      "material": "brick",
+      "label": "3 stories"
+     },
+     {
+      "x": 0,
+      "y": 84,
+      "w": 25,
+      "h": 16,
+      "material": "brick",
+      "label": "Shop, 2"
+     }
+    ]
+   }
+  }
+ ],
+ "households": [
+  {
+   "id": "h1855",
+   "date": "1855",
+   "title": "New York State census, 1855",
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "members": [
+    {
+     "person": "thomas",
+     "name": "Thomas Truesdell",
+     "relation": "Head"
+    },
+    {
+     "person": "harriet",
+     "name": "Harriet Truesdell",
+     "relation": "Wife"
+    },
+    {
+     "person": "abby",
+     "name": "Abby",
+     "relation": "Daughter"
+    },
+    {
+     "person": "julia",
+     "name": "Julia",
+     "relation": "Daughter"
+    },
+    {
+     "person": "harriet-ii",
+     "name": "Harriet L.",
+     "relation": "Granddaughter"
+    },
+    {
+     "person": "elizabeth",
+     "name": "Elizabeth Harris",
+     "relation": "Servant",
+     "age": 19,
+     "birthplace": "North Carolina",
+     "note": "Black. Two years in New York."
+    }
+   ],
+   "note": "The report gives an age only for Elizabeth Harris. The sheet itself should show the rest."
+  },
+  {
+   "id": "h1860",
+   "date": "1860",
+   "title": "United States census, 1860",
+   "sources": [
+    "S1",
+    "S6"
+   ],
+   "members": [
+    {
+     "person": "ann",
+     "name": "Ann Breckon",
+     "relation": "Servant",
+     "birthplace": "Nova Scotia"
+    }
+   ],
+   "note": "Only the servant is named in the report. The Truesdells were living here, so the sheet will list them too."
+  },
+  {
+   "id": "h1933",
+   "date": "1933",
+   "title": "Certificate of occupancy, 1933",
+   "sources": [
+    "S1",
+    "S13"
+   ],
+   "members": [
+    {
+     "name": "Luncheonette and sandwich shop",
+     "relation": "Basement and first story"
+    },
+    {
+     "name": "One family, not named",
+     "relation": "Second story"
+    },
+    {
+     "name": "Four boarders, not named",
+     "relation": "Third story"
+    }
+   ],
+   "note": "This is a permit, so it shows the use allowed, not who was there."
+  }
+ ],
+ "events": [
+  {
+   "id": "e1",
+   "date": "1827",
+   "category": "neighborhood",
+   "title": "The Duffield farm is surveyed for lots",
+   "text": "The city surveyed John Duffield's estate, a wedge of farmland that ran north from what is now Fulton Street.",
+   "confidence": "documented",
+   "sources": [
+    "S1"
+   ],
+   "people": []
+  },
+  {
+   "id": "e2",
+   "date": "1851-06-05",
+   "category": "ownership",
+   "title": "Harriet Truesdell buys the house",
+   "text": "The mason Robert Bonnell and his wife Mary sold it to her. The number on the door was then 141.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S4"
+   ],
+   "people": [
+    "harriet"
+   ]
+  },
+  {
+   "id": "e3",
+   "date": "1854-10-19",
+   "category": "people",
+   "title": "Garrison meets \"friend Truesdell\" in Brooklyn",
+   "text": "William Lloyd Garrison wrote that Thomas was among the visitors at a house in Brooklyn. The report does not say whose house it was.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S17"
+   ],
+   "people": [
+    "thomas"
+   ]
+  },
+  {
+   "id": "e4",
+   "date": "1855",
+   "category": "people",
+   "title": "The state census finds six people here",
+   "text": "Thomas, Harriet, their daughters Abby and Julia, a granddaughter, and Elizabeth Harris, aged 19.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S5"
+   ],
+   "people": [
+    "thomas",
+    "harriet",
+    "abby",
+    "julia",
+    "harriet-ii",
+    "elizabeth"
+   ]
+  },
+  {
+   "id": "e5",
+   "date": "1855-08-02",
+   "category": "news",
+   "title": "The Truesdells are seen at an emancipation picnic",
+   "text": "The *Times* front page put Thomas, \"with his family\", among the notable men at a celebration of the end of slavery in the West Indies.",
+   "confidence": "documented",
+   "sources": [
+    "S16"
+   ],
+   "people": [
+    "thomas"
+   ]
+  },
+  {
+   "id": "e6",
+   "date": "1862-06-29",
+   "category": "people",
+   "title": "Harriet Truesdell dies in the house",
+   "text": "She was 75. That was also the last year the couple are recorded as supporters of the American Anti-Slavery Society.",
+   "confidence": "documented",
+   "sources": [
+    "S1"
+   ],
+   "people": [
+    "harriet"
+   ]
+  },
+  {
+   "id": "e7",
+   "date": "1863",
+   "category": "people",
+   "title": "Thomas leaves for New Jersey",
+   "text": "He remarried there. The family kept the house.",
+   "confidence": "documented",
+   "sources": [
+    "S1"
+   ],
+   "people": [
+    "thomas"
+   ]
+  },
+  {
+   "id": "e8",
+   "date": "1910",
+   "category": "people",
+   "title": "Lodgers fill the house",
+   "text": "The federal census shows a rental with lodgers.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S10"
+   ],
+   "people": []
+  },
+  {
+   "id": "e9",
+   "date": "1921-04-01",
+   "category": "ownership",
+   "title": "The Truesdells sell after seventy years",
+   "text": "Matilda W. Truesdell sold to Samuel A. Dunn. The house changed hands three times before the year was out.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S11"
+   ],
+   "people": [
+    "matilda"
+   ]
+  },
+  {
+   "id": "e10",
+   "date": "1932",
+   "category": "building",
+   "title": "One family and ten boarders",
+   "text": "That is what the city's certificate of occupancy allowed.",
+   "confidence": "documented",
+   "sources": [
+    "S12"
+   ],
+   "people": []
+  },
+  {
+   "id": "e11",
+   "date": "1933",
+   "category": "building",
+   "title": "A shop goes on the front",
+   "text": "A two-story brick addition brought the building out to the sidewalk. A luncheonette and sandwich shop took the basement and first story.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S13"
+   ],
+   "people": []
+  },
+  {
+   "id": "e12",
+   "date": "1948-01-10",
+   "category": "ownership",
+   "title": "Louis Abeloff sells to a corporation",
+   "text": "After this deed the chain of owners is lost for 45 years.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S14"
+   ],
+   "people": [
+    "abeloff"
+   ]
+  },
+  {
+   "id": "e13",
+   "date": "2007",
+   "category": "neighborhood",
+   "title": "The city drops its plan to take the house",
+   "text": "It came off the list for eminent domain after a lawsuit by Joy Chatel and others. The block was given a second name, Abolitionist Place.",
+   "confidence": "documented",
+   "sources": [
+    "S1",
+    "S21"
+   ],
+   "people": [
+    "joy"
+   ]
+  },
+  {
+   "id": "e14",
+   "date": "2021-02-02",
+   "category": "building",
+   "title": "The house becomes a city landmark",
+   "text": "Forty-three people spoke in favor at the hearing.",
+   "confidence": "documented",
+   "sources": [
+    "S1"
+   ],
+   "people": []
+  },
+  {
+   "id": "e15",
+   "date": "2021-03-10",
+   "category": "ownership",
+   "title": "New York City buys the house",
+   "text": "The city paid $3.2 million, five weeks after the landmark vote.",
+   "confidence": "documented",
+   "sources": [
+    "S21"
+   ],
+   "people": []
+  }
+ ],
+ "chapters": [
+  {
+   "id": "c1",
+   "title": "A mason's gamble",
+   "from": "1827",
+   "to": "1851",
+   "see": "1849",
+   "text": "The ground under the house was the eastern edge of John Duffield's farm. The city surveyed it in 1827, and by 1829 this lot belonged to his daughter, Susan Lawrence. [S1] For about twenty years nothing was built on it.\n\nThen it moved fast. Caleb and Amelia Baldwin bought the lot in September 1848 and sold it less than five months later for three times what they had paid. [S1,S2,S3] The buyer was Robert Bonnell, a local mason. The records do not say who built the house, but the price rose again when he sold, and the tax value went up too. [S1] A mason who owned the lot in the years when a brick house appeared on it is the likely builder."
+  },
+  {
+   "id": "c2",
+   "title": "The cotton merchant and the cause",
+   "from": "1851",
+   "to": "1863",
+   "see": "1855",
+   "text": "On June 5, 1851 the house was sold to [[harriet]]. The deed was in her name. [S4] She was 64, and she and her husband [[thomas|Thomas]] had been fighting slavery for more than twenty years.\n\nShe had helped to found the Ladies' Anti-Slavery Society in Providence. [S1] The notice printed in *The Liberator* in 1835 lists her among its officers. [S15] He was a merchant who dealt in goods from the South, cotton among them, and a founder of two anti-slavery societies. [S1] The *New-York Daily Times* caught the contradiction in one line in August 1855, at a picnic for the end of slavery in the West Indies:\n\n> \"Mr. Thos. Truesdale, a cotton merchant of New-York, with his family.\" [S16]\n\nThe state census taker came that same year. Three generations were at home, and so was [[elizabeth]], a servant. She was 19, Black, born in North Carolina, and two years in New York. [S5] Under the Fugitive Slave Act of 1850, people who had escaped slavery could be seized in Brooklyn as anywhere else. The records found so far do not say whether that was any part of her story. It would be wrong to guess, and wrong to pass over her.\n\nHarriet died in the house on June 29, 1862. Thomas moved to New Jersey the next year. [S1]"
+  },
+  {
+   "id": "c3",
+   "title": "Rooms to let",
+   "from": "1863",
+   "to": "1932",
+   "see": "1910",
+   "text": "The Truesdells kept the house for 58 more years, but the records found so far do not show any of them living in it after 1863. By 1910 it was a rental with lodgers. [S1,S10] Their names are on a census sheet that has not been read for this history yet.\n\nIn April 1921 [[matilda]], who had married Thomas's son, sold it. [S11] It was resold twice by October and ended with [[abeloff]]. By 1932 the city allowed one family and ten boarders in it. [S12]"
+  },
+  {
+   "id": "c4",
+   "title": "A sandwich shop on the front",
+   "from": "1933",
+   "to": "1993",
+   "see": "1940",
+   "text": "Downtown Brooklyn had become a place to shop. In 1933 a two-story brick front was built out to the sidewalk, over the ground where the porch had been, and a luncheonette moved in. One family lived above it and four boarders above them. [S1,S13] The tax photograph taken a few years later shows a delicatessen sign. [S20]\n\nAbeloff sold to a corporation in January 1948. [S14] After that the trail goes cold. For the next 45 years neither the owners nor the tenants have been traced."
+  },
+  {
+   "id": "c5",
+   "title": "Mama Joy's house",
+   "from": "1993",
+   "to": "2021",
+   "see": "2007",
+   "text": "[[albert]] already lived here when he and [[joy]] became the owners in 1993. [S1] After he died she began to look into the house, and what she found turned her into its defender. When the city planned to take the block for redevelopment she went to court, and in 2007 the city backed off. [S1,S21]\n\nShe believed that the house had been a stop on the Underground Railroad. Researchers have not been able to confirm it, and have not ruled it out. [S1,S19] What is certain is who lived here, and what they stood for.\n\nJoy Chatel died in 2014. [S24] The neighbors on both sides came down, and a developer planned a 13-story tower on the lot. [S1,S21] On February 2, 2021 the city made the house a landmark, and on March 10 it bought it. [S1,S21]"
+  }
+ ],
+ "conflicts": [
+  {
+   "question": "Was the house a stop on the Underground Railroad?",
+   "versions": [
+    {
+     "claim": "Oral history in the neighborhood, taken up by Joy Chatel, says that it was.",
+     "sources": [
+      "S1",
+      "S19"
+     ]
+    },
+    {
+     "claim": "The Landmarks Commission says the accounts \"have not been confirmed after extensive research and physical analysis.\"",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "finding": "Unverified. This history says that committed abolitionists lived here, which is documented, and does not say that people were hidden here."
+  },
+  {
+   "question": "Was Harriet the society's secretary or its treasurer?",
+   "versions": [
+    {
+     "claim": "The landmark report says she became its secretary in 1835.",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "claim": "The printed notice of 1835 names Anna Lockwood and Mary C. Goss as secretaries, and \"Mrs. Harriet L. Truesdell, Treasurer.\"",
+     "sources": [
+      "S15"
+     ]
+    }
+   ],
+   "finding": "Treasurer, in 1835. The notice was printed at the time, and the report's own picture caption agrees with it. She may have been secretary at another date."
+  },
+  {
+   "question": "How old were Harriet and Thomas when they died?",
+   "versions": [
+    {
+     "claim": "The landmark report says 76 for Harriet and 85 for Thomas.",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "claim": "The birth and death dates in the same report make her 75, eleven days short of 76, and him 84.",
+     "sources": [
+      "S1"
+     ]
+    }
+   ],
+   "finding": "This history uses the dates, so 75 and 84. A gravestone or death record would settle it."
+  },
+  {
+   "question": "When was the notice in The Liberator printed?",
+   "versions": [
+    {
+     "claim": "The landmark report dates it April 15, 1835.",
+     "sources": [
+      "S1"
+     ]
+    },
+    {
+     "claim": "April 15 is the date at the head of the letter from Providence. It was a Wednesday, and a letter needed time to reach Boston and be set in type.",
+     "sources": [
+      "S15"
+     ]
+    }
+   ],
+   "finding": "Probably an issue later in April 1835. The issue itself needs to be found."
+  }
+ ],
+ "questions": [
+  {
+   "question": "Who owned the house from 1948 to 1993?",
+   "why": "This is the longest break in the chain. It also hides whoever lived here for two generations.",
+   "next_step": "Search the city register's block and lot index for Block 146, Lot 15 (it was Block 2077 in the tax photograph) from 1948 forward."
+  },
+  {
+   "question": "Who were the lodgers in 1910, and the tenants of 1920, 1930, 1940 and 1950?",
+   "why": "The federal censuses for all of these years are open. They should name most of the people who lived here in the first half of the century.",
+   "next_step": "Find the enumeration district for 227 Duffield Street in each year, then read the sheets by house number."
+  },
+  {
+   "question": "What happened to Elizabeth Harris?",
+   "why": "She is in the house in 1855 and gone by 1860.",
+   "next_step": "Read the 1855 sheet for the exact entry. Then search Brooklyn and Manhattan church registers and the 1860 and 1865 censuses for a woman of her name born in North Carolina about 1836."
+  },
+  {
+   "question": "Did Ann Breckon come to the Truesdells through their son-in-law?",
+   "why": "She was from Nova Scotia, and so was Charles W. Frederickson, who married Mary Truesdell in 1844. [S18]",
+   "next_step": "Trace the Frederickson household in 1850 and 1860."
+  },
+  {
+   "question": "Who held title between Harriet's death in 1862 and the sale in 1921?",
+   "why": "Nothing between the two deeds has been cited.",
+   "next_step": "Search Kings County estate files for Harriet Truesdell (1862), and New Jersey estate files for Thomas Truesdell (1874) and Thomas Truesdell Jr."
+  },
+  {
+   "question": "When did 141 Duffield Street become 227?",
+   "why": "Searches before the change need the old number.",
+   "next_step": "Compare the 1855 Perris map with later atlases and the Brooklyn directories."
+  }
+ ],
+ "search_log": [
+  {
+   "date": "2026-12-25",
+   "where": "NYC Landmarks Preservation Commission",
+   "query": "LP-2645, all 26 pages",
+   "result": "found",
+   "note": "The basis for this example."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Brownstoner",
+   "query": "227 Duffield Street sale to the city",
+   "result": "found",
+   "note": "Price, closing date and the 2015-17 purchases."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "Library of Congress, Chronicling America",
+   "query": "\"Duffield street\" Truesdell, 1850-1925",
+   "result": "blocked",
+   "note": "The site was down (error 503). Try again."
+  },
+  {
+   "date": "2026-12-25",
+   "where": "New York Public Library map listings",
+   "query": "Perris 1855, Volume 2, Plate 28",
+   "result": "nothing",
+   "note": "A web search found other plates of the atlas but not this one."
+  }
+ ]
+}

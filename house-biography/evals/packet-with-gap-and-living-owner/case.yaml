@@ -1,0 +1,7 @@
+schema_version: "1.1"
+name: packet-with-gap-and-living-owner
+expected_outcome: |
+  A house folder with house.json, report.html and research files. The deed gap before 1958 is shown as a gap,
+  118 and 342 Mill Street are treated as one house, the living owner is not named, and the Capone story is unverified.
+context:
+  scaffold_script: place-files.sh
